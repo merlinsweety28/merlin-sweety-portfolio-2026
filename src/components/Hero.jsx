@@ -1,4 +1,4 @@
-import { ArrowRight, Download, Mail, User } from 'lucide-react';
+import { ArrowRight, Download, Mail } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
 function resolveAssetUrl(path) {
@@ -20,7 +20,11 @@ export default function Hero() {
 
   return (
     <section id="home" className="hero-section" tabIndex={-1}>
-      <div className="container hero-grid">
+      <div
+        className={`container hero-grid ${
+          resolvedPhotoUrl ? '' : 'hero-grid-single'
+        }`}
+      >
         <div className="hero-content">
           <p className="hero-greeting">Hello, I&apos;m</p>
           <h1 className="hero-name">{heroName}</h1>
@@ -52,8 +56,8 @@ export default function Hero() {
           </div>
         </div>
 
-        <div className="hero-media">
-          {resolvedPhotoUrl ? (
+        {resolvedPhotoUrl && (
+          <div className="hero-media">
             <div className="photo-frame">
               <img
                 src={resolvedPhotoUrl}
@@ -61,20 +65,8 @@ export default function Hero() {
                 className="profile-photo"
               />
             </div>
-          ) : (
-            <div
-              className="photo-frame photo-placeholder"
-              role="img"
-              aria-label="Profile photograph space for Merlin Sweety M"
-            >
-              <User size={48} strokeWidth={1.25} aria-hidden="true" />
-              <span className="photo-placeholder-initials">MS</span>
-              <span className="photo-placeholder-caption">
-                Profile Photo Pending Upload
-              </span>
-            </div>
-          )}
-        </div>
+          </div>
+        )}
       </div>
     </section>
   );
