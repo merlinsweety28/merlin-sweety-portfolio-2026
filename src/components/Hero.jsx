@@ -1,9 +1,22 @@
 import { ArrowRight, Download, Mail, User } from 'lucide-react';
 import { portfolioData } from '../data/portfolioData';
 
+function resolveAssetUrl(path) {
+  if (!path) return null;
+  if (/^(https?:)?\/\//i.test(path) || path.startsWith('data:')) {
+    return path;
+  }
+  const base = import.meta.env.BASE_URL || '/';
+  const normalizedBase = base.endsWith('/') ? base : `${base}/`;
+  const normalizedPath = path.startsWith('/') ? path.slice(1) : path;
+  return `${normalizedBase}${normalizedPath}`;
+}
+
 export default function Hero() {
   const { heroName, titles, heroIntro, photoUrl, resumeUrl } =
     portfolioData.profile;
+  const resolvedPhotoUrl = resolveAssetUrl(photoUrl);
+  const resolvedResumeUrl = resolveAssetUrl(resumeUrl);
 
   return (
     <section id="home" className="hero-section" tabIndex={-1}>
@@ -26,9 +39,9 @@ export default function Hero() {
               <Mail size={16} strokeWidth={1.75} aria-hidden="true" />
               <span>Contact Me</span>
             </a>
-            {resumeUrl && (
+            {resolvedResumeUrl && (
               <a
-                href={resumeUrl}
+                href={resolvedResumeUrl}
                 download
                 className="btn btn-secondary"
               >
@@ -40,10 +53,10 @@ export default function Hero() {
         </div>
 
         <div className="hero-media">
-          {photoUrl ? (
+          {resolvedPhotoUrl ? (
             <div className="photo-frame">
               <img
-                src={photoUrl}
+                src={resolvedPhotoUrl}
                 alt={`${portfolioData.profile.fullName} portrait`}
                 className="profile-photo"
               />
