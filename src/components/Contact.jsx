@@ -21,39 +21,39 @@ export default function Contact() {
           </div>
 
           <ul className="contact-list">
-            <li className="contact-item">
-              <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
-              <div>
-                <span className="contact-label">Email</span>
-                <a href={`mailto:${profile.email}`} className="contact-value">
-                  {profile.email}
-                </a>
-              </div>
+            <li>
+              <a href={`mailto:${profile.email}`} className="contact-item contact-item-link">
+                <Mail size={18} strokeWidth={1.75} aria-hidden="true" />
+                <div>
+                  <span className="contact-label">Email</span>
+                  <span className="contact-value">{profile.email}</span>
+                </div>
+              </a>
             </li>
 
-            <li className="contact-item">
-              <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
-              <div>
-                <span className="contact-label">Phone</span>
-                <a href={`tel:${profile.phone}`} className="contact-value">
-                  {profile.phone}
-                </a>
-              </div>
+            <li>
+              <a href={`tel:${profile.phone}`} className="contact-item contact-item-link">
+                <Phone size={18} strokeWidth={1.75} aria-hidden="true" />
+                <div>
+                  <span className="contact-label">Phone</span>
+                  <span className="contact-value">{profile.phone}</span>
+                </div>
+              </a>
             </li>
 
-            <li className="contact-item">
-              <Linkedin size={18} strokeWidth={1.75} aria-hidden="true" />
-              <div>
-                <span className="contact-label">LinkedIn</span>
-                <a
-                  href={profile.linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="contact-value"
-                >
-                  {profile.linkedinLabel}
-                </a>
-              </div>
+            <li>
+              <a
+                href={profile.linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-item contact-item-link"
+              >
+                <Linkedin size={18} strokeWidth={1.75} aria-hidden="true" />
+                <div>
+                  <span className="contact-label">LinkedIn</span>
+                  <span className="contact-value">{profile.linkedinLabel}</span>
+                </div>
+              </a>
             </li>
 
             <li className="contact-item">

@@ -634,11 +634,23 @@ a {
   border: 1px solid var(--border-subtle);
   border-radius: var(--radius-md);
   color: var(--text-secondary);
-  transition: border-color var(--transition-fast);
+  text-decoration: none;
+  block-size: 100%;
+  transition: border-color var(--transition-fast),
+    background-color var(--transition-fast);
 }
 
 .contact-item:hover {
   border-color: var(--border-strong);
+}
+
+.contact-item-link:hover {
+  background-color: var(--bg-subtle);
+}
+
+.contact-item-link:hover .contact-value {
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .contact-item > svg {

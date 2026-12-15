@@ -16,8 +16,8 @@ export const portfolioData = {
     location: 'Thoothukudi, Tamil Nadu, India',
     email: 'mmerlinsweety@gmail.com',
     phone: '7904992856',
-    linkedinUrl: 'https://linkedin.com/in/merlinsweety',
-    linkedinLabel: 'linkedin.com/in/merlinsweety',
+    linkedinUrl: 'https://www.linkedin.com/in/merlin-sweety-baa422327/',
+    linkedinLabel: 'linkedin.com/in/merlin-sweety-baa422327',
   },
 
   navLinks: [
